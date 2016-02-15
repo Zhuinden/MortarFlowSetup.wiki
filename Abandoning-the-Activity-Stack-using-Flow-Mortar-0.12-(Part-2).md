@@ -437,3 +437,13 @@ But **Part 3** is the right place for that.
 Ah yes. Mostly the PopupPresenter. [rjrjr wanted to kill that for a while now,](https://github.com/square/mortar/issues/102) but it's even more interesting that they [never really wanted it in in the first place, so I don't trust it much.](https://github.com/square/mortar/issues/55). The answer is [there](https://www.reddit.com/r/androiddev/comments/45vpbt/abandoning_the_activity_stack_using_flow_012_and/d00oglw), but is it the right one...?
 
 As for stability, the setup I shared here seems to be working quite fine against process death and config changes; although I can't really say anything for the truly low-budget Chinese phones where not even the ANR Service is implemented. Who knows what works or doesn't on those things.
+
+I mean, this is not related, but has anyone ever seen a stack trace like this one?
+
+    Fatal Exception: java.lang.NoClassDefFoundError
+    android.app.ANRManagerProxy
+    android.app.ANRManagerNative.asInterface (ANRManagerNative.java:30)
+    android.app.ANRManagerNative$1.create (ANRManagerNative.java:94)
+    dalvik.system.NativeStart.run (NativeStart.java)
+
+On an "ALPS H9503". Google it. You will barely find anything.
