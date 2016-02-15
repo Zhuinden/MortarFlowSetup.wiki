@@ -422,7 +422,7 @@ Also, I really need to do some `<T>` bindings here and there and then I could ea
 
 ### So... I guess not yet. But at least we're done, then.
 
-Well, you don't seem to realize... that not everything is explained.
+Well, not entirely. Not everything is explained yet.
 
 ### Huh? Didn't we set it up? It works!
 
