@@ -303,7 +303,7 @@ I've already mentioned this in the previous part, but in my setup, there are 5 c
 
 ## The Path itself
 
-That seems obvious, but it needs to be said. The PATH is a Parcelable object that represents the state. The Path is also mapped into a PathContext like any Mortar service, and that PathContext is bound into the Custom View's context parameter. This way, any parameter provided to the Path in its constructor (and saved into the `dest` Bundle in `writeToParcel(Parcel dest)` method) can be easily acquired through for example `HelloPath helloPath = Path.get(getContext());` from within the custom view.
+That seems obvious, but it needs to be said. The PATH is a Parcelable object that represents the state. The Path is also mapped into a PathContext (by the ScreenScoper) like any Mortar service, and that PathContext is bound into the Custom View's context parameter. This way, any parameter provided to the Path in its constructor (and saved into the `dest` Bundle in `writeToParcel(Parcel dest)` method) can be easily acquired through for example `HelloPath helloPath = Path.get(getContext());` from within the custom view.
 
 ...wait a second, that's *not* obvious at all!
 
