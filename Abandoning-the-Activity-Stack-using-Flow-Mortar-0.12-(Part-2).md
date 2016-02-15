@@ -44,7 +44,7 @@ This here sets up the ROOT scope for `Mortar`'s scoping mechanism. What's the sc
 
 ### Wait a second... why are you redefining `getSystemService()`? I've seen it before (or I haven't, shh) and it looks hella confusing. Why would you do that?
 
-Apparently previously Mortar used to use ContextWrappers called `MortarContext` around the Activity Context, but the manual instantiation was more hacky and you had to cast it and it could mess things up as it had to be the "most outer context wrapper". And you've probably heard of ContextThemeWrappers and stuff, it just doesn't play nice. 
+Apparently previously Mortar used to use ContextWrappers called [MortarContext](https://github.com/holmes/mortar/commit/46dc6e19fa0dc5b52b861430b010a73ba22fdf2a) around the Activity Context, but the manual instantiation was more hacky and you had to cast it and it could mess things up as it had to be the "most outer context wrapper". And you've probably heard of ContextThemeWrappers and stuff, it just doesn't play nice. 
 
 (Makes you wonder why Flow-Path uses the [PathContext](https://github.com/Zhuinden/MortarFlowSetup/blob/master/app/src/main/java/flow/path/PathContext.java) ContextWrappers to keep the information that remembers the chain of paths to know which Mortar Scope is bound and which is not, right? It's actually one of the things seemingly removed in Flow 0.13-SNAPSHOT, but the thing is just not stabilized yet. It's just worth noting this particular change if we'll ever get past the API quake.)
 
