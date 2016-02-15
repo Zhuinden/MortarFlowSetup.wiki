@@ -446,4 +446,4 @@ I mean, this is not related, but has anyone ever seen a stack trace like this on
     android.app.ANRManagerNative$1.create (ANRManagerNative.java:94)
     dalvik.system.NativeStart.run (NativeStart.java)
 
-On an "ALPS H9503". Google it. You will barely find anything.
+On an "ALPS H9503". Google it. You will barely find anything. It's not related to Flow nor Mortar, though.
