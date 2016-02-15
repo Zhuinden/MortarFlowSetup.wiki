@@ -76,7 +76,7 @@ Okay fine, I'll explain it really quickly!
 
 * To change the views, you just need access to Flow (typically using the view's context), and then set the path manually
 
-    Flow.get(getContext()).set(new WorldPath());
+`    Flow.get(getContext()).set(new WorldPath());`
 
 But if you need to clear the whole thing, you can just set a new History.
 
