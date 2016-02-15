@@ -6,7 +6,7 @@ What Activities also know is that as "Activity" contexts, they are allowed to as
 
 The Activities that are left in the background might get destroyed by the system to reclaim resources, and are definitely destroyed and recreated in the case of configuration changes and then navigating back. As in; if you rotate your screen in Activity C, then you navigate back to Activity B, then your Activity B is recreated. The recreated Activity has access to its previous state from `onSaveInstanceState(Bundle)`, and accessing that Bundle in either `onCreate(Bundle)` or `onRestoreInstanceState(Bundle)` (which runs afterwards).
 
-What's also worth noting is that your stack of Activities is preserved along with the Intents that were used to create them even during "Process Death", which means that when Android is low on memory, it mercilessly murders your application and recreated anew, but from the Activity that you put in background, and reloads the state of the Activity like during any "configuration change".
+What's also worth noting is that your stack of Activities is preserved along with the Intents that were used to create them even during "Process Death", which means that when Android is low on memory, it mercilessly murders your application and recreated anew, but you start from the Activity that you put in background, and it reloads the state of the Activity like during any "configuration change" from the savedInstanceState Bundle.
 
 ## So what does it give you, again? TL;DR for me, please!
 
