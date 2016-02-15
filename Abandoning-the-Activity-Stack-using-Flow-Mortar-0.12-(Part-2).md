@@ -44,7 +44,7 @@ This here sets up the ROOT scope for `Mortar`'s scoping mechanism. What's the sc
 
 ### Wait a second... why are you redefining `getSystemService()`? I've seen it before (or I haven't, shh) and it looks hella confusing. Why would you do that?
 
-Apparently previously Mortar used to use ContextWrappers called [MortarContext](https://github.com/holmes/mortar/commit/46dc6e19fa0dc5b52b861430b010a73ba22fdf2a) around the Activity Context, but the manual instantiation was more hacky and you had to cast it and it could mess things up as it had to be the "most outer context wrapper". And you've probably heard of ContextThemeWrappers and stuff, it just doesn't play nice. 
+According to [a previous pull-request for Mortar](https://github.com/square/mortar/pull/70), previously Mortar used to use ContextWrappers called [MortarContext](https://github.com/holmes/mortar/commit/46dc6e19fa0dc5b52b861430b010a73ba22fdf2a) around the Activity Context, but the manual instantiation was more hacky and you had to cast it and it could mess things up as it had to be the "most outer context wrapper". And you've probably heard of ContextThemeWrappers and stuff, it just didn't play nice. 
 
 (Makes you wonder why Flow-Path uses the [PathContext](https://github.com/Zhuinden/MortarFlowSetup/blob/master/app/src/main/java/flow/path/PathContext.java) ContextWrappers to keep the information that remembers the chain of paths to know which Mortar Scope is bound and which is not, right? It's actually one of the things seemingly removed in Flow 0.13-SNAPSHOT, but the thing is just not stabilized yet. It's just worth noting this particular change if we'll ever get past the API quake.)
 
@@ -420,6 +420,20 @@ Well the Path being purely Parcelable bugs me, but you have to save out the Bund
 
 Also, I really need to do some `<T>` bindings here and there and then I could easily hide the code in generics and inheritance, but this is the current setup. Maybe later.
 
-## So... I guess not yet.
+## So... I guess not yet. But at least we're done, then.
 
-Shh.
+Well, you don't seem to realize... that not everything is explained.
+
+## Huh? Didn't we set it up? It works!
+
+Yes we did! But we have a bunch of stuff merged from the samples, samples that have since been removed. They clearly need an explanation, the `ScreenScoper` was rewritten, after all. And people don't know about the `MortarScreenSwitcherFrame` and there's definitely no way people understand the `SimplePathContainer`. And they have no idea about the `tag switcher key` in the `ids.xml`, either.
+
+## Oh... You're right. I guess that does need an explanation.
+
+But **Part 3** is the right place for that.
+
+## Wait, you need to answer [the questions from Reddit](https://www.reddit.com/r/androiddev/comments/45vpbt/abandoning_the_activity_stack_using_flow_012_and/) first!
+
+Ah yes. Mostly the PopupPresenter. [rjrjr wanted to kill that for a while now,](https://github.com/square/mortar/issues/102) but it's even more interesting that they [never really wanted it in in the first place, so I don't trust it much.](https://github.com/square/mortar/issues/55). The answer is [there](https://www.reddit.com/r/androiddev/comments/45vpbt/abandoning_the_activity_stack_using_flow_012_and/d00oglw), but is it the right one...?
+
+As for stability, the setup I shared here seems to be working quite fine against process death and config changes; although I can't really say anything for the truly low-budget Chinese phones where not even the ANR Service is implemented. Who knows what works or doesn't on those things.
