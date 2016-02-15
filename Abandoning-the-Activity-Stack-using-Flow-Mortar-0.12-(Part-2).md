@@ -42,7 +42,7 @@ Yep! Although I [already kinda did that once](https://github.com/Zhuinden/Mortar
 
 This here sets up the ROOT scope for `Mortar`'s scoping mechanism. What's the scoping mechanism for? It allows you to create a storage mechanism that is preserved across configuration changes and is referred to based on the SCOPE TAG (which is merely a String). It's really similar in what it does to what [this guy did in his ComponentCacheDelegate](http://blog.bradcampbell.nz/mvp-presenters-that-survive-configuration-changes-part-2/), except it's hierarchical and uses `getSystemService()` to return all kinds of goodies.
 
-### Wait a second... why are you redefining `getSystemService()`? I've seen it before (or I haven't, shh) and it looks hella confusing. Why would you do that?
+### Wait a second... why are you redefining `getSystemService()`? I've seen it before (or I haven't, whatever) and it looks hella confusing. Why would you do that?
 
 According to [a previous pull-request for Mortar](https://github.com/square/mortar/pull/70), previously Mortar used to use ContextWrappers called [MortarContext](https://github.com/holmes/mortar/commit/46dc6e19fa0dc5b52b861430b010a73ba22fdf2a) around the Activity Context, but the manual instantiation was more hacky and you had to cast it and it could mess things up as it had to be the "most outer context wrapper". And you've probably heard of ContextThemeWrappers and stuff, it just didn't play nice. 
 
