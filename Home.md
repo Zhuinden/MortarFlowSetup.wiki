@@ -88,7 +88,7 @@ But if you need to clear the whole thing, you can just set a new History.
 * The animation is provided in the [SimplePathContainer](https://github.com/Zhuinden/MortarFlowSetup/blob/master/app/src/main/java/flow/utils/SimplePathContainer.java) class, it was taken directly from Square's samples.
 
 ## Anything else you want to add...?
-Yes, if you want to see a master-detail flow, you'll have to see the previously removed flow-sample made by Square, which luckily you can also find on my Github page. I think it's interesting, albeit a bit confusing, that's for certain.
+Yes, if you want to see a master-detail flow, you'll have to see the previously removed flow-sample made by Square, which luckily you can also [find on my Github page](https://github.com/Zhuinden/flow-sample/blob/master/src/main/java/com/example/flow/view/TabletMasterDetailRoot.java). I think it's interesting, albeit a bit confusing, that's for certain.
 
 ## When are you making the next part where you'll include more code?
 Hopefully this weekend.
