@@ -38,7 +38,7 @@ Well, you can replace the whole system by turning your application into a Single
 
 5. you use View animations manually for the animation between your custom viewgroups.
 
-## That's... interesting. So what are you doing, exactly?
+## That's... interesting, I guess. So what are you doing, exactly?
 As you probably figured out by now, the Mortar/Flow setup consists of 3+1 components.
 
 * Flow: provides the activity backstack through the History stack. It's also responsible for serializing Paths to preserve the chain, along with the state preserved within the Path (normally just its parameters, but we'll also use this to store the presenter state in the history for surviving process deaths).
