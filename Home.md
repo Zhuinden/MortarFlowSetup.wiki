@@ -52,7 +52,7 @@ As you probably figured out by now, the Mortar/Flow setup consists of 3+1 compon
 ## Show code instead. You can't have an article without code!
 Well, instead of the code, first I'll give you a warning.
 
-_**This guide is about Flow 0.12 and Flow-Path 0.12. It is important to know that you mustn't directly use these libraries from the jcenter() or mavenCentral() repositories by this version, because Flow-Path contains a horrible breaking bug that I managed to figure out and fix. So if you use these libraries, use your own fork and apply the fix I specified in [this particular Github issue](https://github.com/square/flow/issues/116), or just use the version I bundled with [the relevant code from my repository.](https://github.com/Zhuinden/MortarFlowSetup/)**_
+_**This guide is about Flow 0.12 and Flow-Path 0.12. It is important to know that you mustn't directly use these libraries from the jcenter() or mavenCentral() repositories by this version, because Flow-Path contains a horrible breaking bug that I managed to figure out and fix. So if you use these libraries, use your own fork and apply the fix I specified in [this particular Github issue](https://github.com/square/flow/issues/116), or just use the version I bundled with [the code from my repository.](https://github.com/Zhuinden/MortarFlowSetup/)**_
 
 By default, Flow-Path 0.12 has a bug, which is that if you navigate forward, your previous mortar scopes are destroyed, and only the current one is kept. This is due to a bug in how the elements() of the path's PathContext chain were not maintained whatsoever, and the PathContainer implementation I provide fixes that.
 
