@@ -90,7 +90,7 @@ But if you need to clear the whole thing, you can just set a new History.
 ## Anything else you want to add...?
 Yes, if you want to see a master-detail flow, you'll have to see the previously removed flow-sample made by Square, which luckily you can also [find on my Github page](https://github.com/Zhuinden/flow-sample/blob/master/src/main/java/com/example/flow/view/TabletMasterDetailRoot.java). I think it's interesting, albeit a bit confusing, that's for certain.
 
-## When are you making the next part where you'll include more code?
+## When are you making the next part where you'll actually include more code?
 Hopefully this weekend.
 
 _If you feel like something is missing from this explanation, leave a comment here or on Reddit! I'll make sure it'll be part of the next article if I get to writing it._
