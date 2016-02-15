@@ -299,7 +299,7 @@ Yup! You are correct! The **REAL** setup part is the paths!
 
 # Path setup
 
-Last time I mentioned this, but in my setup, there are 5 classes associated with a Path.
+I've already mentioned this in the previous part, but in my setup, there are 5 classes associated with a Path.
 
 ## The Path itself
 
