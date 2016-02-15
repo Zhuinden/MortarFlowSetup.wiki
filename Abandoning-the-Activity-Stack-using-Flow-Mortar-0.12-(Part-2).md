@@ -391,40 +391,40 @@ It also has an `onEnterScope()` method. The order of execution is the following.
 
 Simple Dagger2 module and component that has a scoped provider which would retain the presenter for any inject call; especially considering that the component is bound into a Mortar scope with the help of the ScreenScoper. Which means it survives configuration change, while its state also survives process death within the History stack (as the Path serializes it out).
 
-@Module
-public class HelloModule {
-    @Provides
-    @ViewScope
-    public HelloPresenter helloPresenter() {
-        return new HelloPresenter();
+    @Module
+    public class HelloModule {
+        @Provides
+        @ViewScope
+        public HelloPresenter helloPresenter() {
+            return new HelloPresenter();
+        }
     }
-}
 
-@Component(dependencies = {ApplicationComponent.class}, modules = HelloModule.class)
-@ViewScope
-public interface HelloComponent { //did I forget to extend from ApplicationComponent...?
-    HelloPresenter helloPresenter();
-
-    void inject(HelloView helloView);
-    void inject(HelloPresenter helloPresenter);
-    void inject(HelloPath helloPath);
-}
+    @Component(dependencies = {ApplicationComponent.class}, modules = HelloModule.class)
+    @ViewScope
+    public interface HelloComponent { //did I forget to extend from ApplicationComponent...?
+        HelloPresenter helloPresenter();
+    
+        void inject(HelloView helloView);
+        void inject(HelloPresenter helloPresenter);
+        void inject(HelloPath helloPath);
+    }
 
 ## That's.... a lot of code. Does it get better?
 
 Well the Path being purely Parcelable bugs me, but you have to save out the Bundle given to you by the Mortar ViewPresenter somehow. Nobody likes creating CREATORs. There are probably APT-based libraries that can help a bit with that that I haven't started using yet. Honestly, [Mortar-Architect](https://github.com/lukaspili/Mortar-architect) is quite promising and kills boilerplate with APT, but its navigation seemed iffy to me.
 
-## So... no?
+### So... no?
 
 ...the transitions are way faster than ever before and the app is much faster now. It's well worth the price!
 
 Also, I really need to do some `<T>` bindings here and there and then I could easily hide the code in generics and inheritance, but this is the current setup. Maybe later.
 
-## So... I guess not yet. But at least we're done, then.
+### So... I guess not yet. But at least we're done, then.
 
 Well, you don't seem to realize... that not everything is explained.
 
-## Huh? Didn't we set it up? It works!
+### Huh? Didn't we set it up? It works!
 
 Yes we did! But we have a bunch of stuff merged from the samples, samples that have since been removed. They clearly need an explanation, the `ScreenScoper` was rewritten, after all. And people don't know about the `MortarScreenSwitcherFrame` and there's definitely no way people understand the `SimplePathContainer`. And they have no idea about the `tag switcher key` in the `ids.xml`, either.
 
