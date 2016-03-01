@@ -16,7 +16,7 @@ In Part 2, I made a few claims that aren't exactly true regarding the simplicity
 
 - that `onLoad()` is called only when actually necessary, as in after process deaths and configuration changes. This is not true, because it's also called on flow transition, and as a result can be called multiple times.
 
-- that `onSave()` is called whenever necessary, as in before process deaths and configuration changes, and also flow transitions. This is not true, it's not called on flow transition, it's called when the path is preserved into History, which doesn't happen on EVERY flow transition.
+- that `onSave()` is called whenever necessary, as in before process deaths and configuration changes, and also flow transitions. This is not true, it's not called on flow transition, it's called on configuration changes, process death (essentially when the path is preserved into History, which doesn't happen on EVERY flow transition).
 
 ### What are the implications of this?
 
