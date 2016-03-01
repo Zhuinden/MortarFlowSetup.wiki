@@ -26,7 +26,7 @@ So if you rotate -> navigate forward -> navigate backward, you're pretty much gu
 
 # Now my project is completely broken if I rotate the screen, do a Flow transition, and navigate back. What do I do now?
 
-There's a very peculiar way of writing your presenter and view connection to make sure your states are preserved properly throughout flow transition, configuration change and process death.
+There's a very peculiar way of writing the connection between your presenter and view to make sure your states are preserved properly throughout flow transition, configuration change and process death.
 
 The rules are the following:
 
