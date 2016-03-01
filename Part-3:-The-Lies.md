@@ -6,7 +6,7 @@
 
 Yep! Can't deny it, to be honest. I just wasn't sure how to fix it at the time.
 
-## Wild accusations aside, where'd you lie again?
+# ...wild accusations aside, where'd you lie again?
 
 In Part 2, I made a few claims that aren't exactly true regarding the simplicity of the Mortar ViewPresenters.
 
