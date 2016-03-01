@@ -32,6 +32,8 @@ The rules are the following:
 
 - You must drop your custom view in your presenter ONLY in `presenter.onExitScope()`, and also in a presenter callback on `onDestroy()`.
 
+.
+
     @Override
     protected void onExitScope() {
         super.onExitScope();
@@ -48,6 +50,8 @@ The rules are the following:
     }
 
 - You must take your view in `onFinishInflate()`.
+
+.
 
     @Override
     protected void onFinishInflate() {
@@ -66,6 +70,8 @@ The rules are the following:
     }
 
 - You must mirror your view state into your presenter, and you must initialize your view's state from the presenter's copy before you call `takeView()`.
+
+.
 
     public State getState() {
         return state;
@@ -95,6 +101,8 @@ The rules are the following:
     }
 
 - You must ensure that your Presenter loads the state into the View only on first initialization.
+
+.
 
     public class CameraPresenter
             extends ViewPresenter<CameraView>
