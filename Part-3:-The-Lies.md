@@ -155,7 +155,7 @@ Well, that's what you have to do, otherwise your state persistence will be wrong
 
 - Your View is properly initialized, even when the Presenter's state is recreated from the Path's persisted Bundle, when the View does not exist yet.
 
-# Are you sure this is easier than `onSaveInstanceState()` and `onRestoreInstanceState()`?
+### ...are you sure this is easier than `onSaveInstanceState()` and `onRestoreInstanceState()`?
 
 No, but this is still a reliable backstack implementation. If you obey these rules, that is.
 
