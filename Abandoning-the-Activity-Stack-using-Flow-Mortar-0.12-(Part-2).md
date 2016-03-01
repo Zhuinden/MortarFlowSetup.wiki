@@ -365,6 +365,8 @@ The `ViewPresenter<V extends View>` is primarily responsible for establishing a 
                 Timber.i("The view of this presenter exists, so you can load the state.");
             } else {
                 //actually, this never happens. Just make sure you bind the views before calling `takeView(this)`.
+
+                //actually, the above statement is a lie, and you should read Part 3 about this.
             }
         }
     }
