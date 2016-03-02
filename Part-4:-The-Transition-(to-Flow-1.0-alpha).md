@@ -288,3 +288,86 @@ And then the corresponding view:
 
 
 You can find the code for this in [my Flow 1.0 Alpha project.](https://github.com/Zhuinden/First-Flow-Alpha-Project/tree/master/app/src/main/java)
+
+## But I see you added a bit to your `MainActivity` after finishing this article!
+
+Yep, I added Segue animation from the SimplePathContainer. Now my `KeyChanger` implementation is more hideous than ever.
+
+Alas, it is a price we must all pay. Here you can see the new KeyChanger that does Segue animation as well.
+
+    static class MainKeyChanger
+            extends KeyChanger {
+        private static final String TAG = "MainKeyChanger";
+
+        private MainActivity mainActivity;
+
+        MainKeyChanger(MainActivity mainActivity) {
+            this.mainActivity = mainActivity;
+        }
+
+        @Override
+        public void changeKey(State outgoingState, State incomingState, final Direction direction, Map<Object, Context> incomingContexts, final TraversalCallback callback) {
+            Log.i(TAG, "Change Key: [" + outgoingState + "] - [" + incomingState + "]");
+            LayoutClassKey layoutClassKey = incomingState.getKey();
+            final View previousView = mainActivity.root.getChildAt(0);
+            if(outgoingState != null && previousView != null) {
+                Log.i(TAG, "Persisting outgoing state for " + mainActivity.root.getChildAt(0));
+                outgoingState.save(previousView);
+                if(previousView instanceof Bundleable) {
+                    Log.i(TAG, "Persisting state to bundle for " + mainActivity.root.getChildAt(0));
+                    outgoingState.setBundle(((Bundleable) previousView).toBundle());
+                }
+            }
+            Context internalContext = incomingContexts.get(layoutClassKey);
+            LayoutInflater layoutInflater = (LayoutInflater) internalContext.getSystemService(LAYOUT_INFLATER_SERVICE);
+
+            final View newView = layoutInflater.inflate(layoutClassKey.getLayout(), mainActivity.root, false);
+            Log.i(TAG, "Restoring view state for " + newView);
+            incomingState.restore(newView);
+            if(newView instanceof Bundleable) {
+                Log.i(TAG, "Restoring state from bundle for " + newView);
+                ((Bundleable) newView).fromBundle(incomingState.getBundle());
+            }
+
+            if(direction == Direction.REPLACE) {
+                if(previousView != null) {
+                    mainActivity.root.removeView(previousView);
+                }
+                mainActivity.root.addView(newView);
+                callback.onTraversalCompleted();
+            } else {
+                mainActivity.root.addView(newView);
+                ViewUtils.waitForMeasure(newView, new ViewUtils.OnMeasuredCallback() {
+                    @Override
+                    public void onMeasured(View view, int width, int height) {
+                        Animator animator = createSegue(previousView, newView, direction);
+                        animator.addListener(new AnimatorListenerAdapter() {
+                            @Override
+                            public void onAnimationEnd(Animator animation) {
+                                if(previousView != null) {
+                                    mainActivity.root.removeView(previousView);
+                                }
+                                callback.onTraversalCompleted();
+                            }
+                        });
+                        animator.start();
+                    }
+                });
+            }
+        }
+
+        private Animator createSegue(View from, View to, Direction direction) {
+            boolean backward = direction == Direction.BACKWARD;
+            int fromTranslation = backward ? from.getWidth() : -from.getWidth();
+            int toTranslation = backward ? -to.getWidth() : to.getWidth();
+
+            AnimatorSet set = new AnimatorSet();
+
+            set.play(ObjectAnimator.ofFloat(from, View.TRANSLATION_X, fromTranslation));
+            set.play(ObjectAnimator.ofFloat(to, View.TRANSLATION_X, toTranslation, 0));
+
+            return set;
+        }
+    }
+
+Yes, I know. It was never pretty.
