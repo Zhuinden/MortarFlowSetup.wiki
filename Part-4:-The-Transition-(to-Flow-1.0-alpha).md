@@ -1,0 +1,148 @@
+# There's no Path anymore, and no FlowDelegate, and no PathContainer. What on earth is left?
+
+Well, there's `Flow`, and knows more things than ever, including the viewstate persistence management that the `SimplePathContainer` used to do, and it can still set up ~~states~~ I mean keys for your application to determine your current ~~state~~ key (the hell is up with the naming... whatever).
+
+The Flow's State also now has an additional slot for a `Bundle`, which used to be a problem as you HAD to put your Presenter's Bundle into the Path itself and save it out along the Path as a Parcelable. Now it has its own slot in the Flow History stack! That's nifty. If you can get your Bundle in there, anyways.
+
+And now the `Path` has merged into `TreeKey` (which tries to use the `elements()` to be part of an interface, which is interesting because `elements()` never actually worked; and there's also `MultiKey` if that's what you need which seems to provide shared services bound to a given key).
+
+And there's also Flow Services which allow you to bind a given service to a given key using a ServiceFactory, which can bind the ability to provide anything you want from Flow's Managed Services, which are reference counter or so.
+
+     editor = Flow.getService(FlowServices.CONTACT_EDITOR, context);
+
+To use the `Flow Services`, you MUST NOT SPECIFY your own `Flow.Dispatcher` (now called `Dispatcher`, just like that), instead you must have a `KeyDispatcher` configured for you.
+
+## Have you actually figured all of this out yet?
+
+Nope! The Flow Services are a mystery to me at this time, all I know is that that's where you're supposed to bind your MortarScopes instead of hacking it in using your own ContextWrappers using a `ScreenScoper` and a `MortarScreenSwitcherFrame`.
+
+I'm also not sure about `MultiKeys` yet, as they're only used in Flow Services.
+
+## ....sooo what do you have then?
+
+A sample where state is preserved, and you can switch between two custom views!
+
+### Is that really an achievement?
+
+YES
+
+# So how does it work?
+
+Well, you have to install the new Flow `InternalLifecycleIntegration`.
+
+    @Override
+    protected void attachBaseContext(Context baseContext) {
+        Log.i(TAG, "Attaching base context");
+        baseContext = Flow.configure(baseContext, this) //
+                .keyParceler(new KeyParceler() { //
+                    @Override
+                    public Parcelable toParcelable(Object key) {
+                        return (Parcelable) key;
+                    }
+
+                    @Override
+                    public Object toKey(Parcelable parcelable) {
+                        return parcelable;
+                    }
+                }) //
+                .defaultKey(new WelcomeKey()) //
+                .dispatcher(KeyDispatcher.configure(this, new MainKeyChanger(this)).build()) //
+                .install(); //
+        super.attachBaseContext(baseContext);
+    }
+
+And you have to override the `onBackPressed()` so that Flow manages the backstack
+
+    @Override
+    public void onBackPressed() {
+        if(!Flow.get(this).goBack()) {
+            super.onBackPressed();
+        }
+    }
+
+Importantly, you have to specify a `KeyDispatcher`
+
+        .dispatcher(KeyDispatcher.configure(this, new MainKeyChanger(this)).build()) //
+
+Which is NOT your own `Flow.Dispatcher`, but one provided by Flow itself.
+
+You also have to specify a `KeyChanger`, which is essentially what manages the top of the traversal for you. This will turn into an interface which would be implemented by my activity, but currently what came from Gradle was an abstract class, so I had to be a bit more hacky about it.
+
+Anyways, the `KeyChanger` is what is provided with the `State` objects that store what was in `History` previously. It has the key for saving the view state (Flow-Path-style), the Key itself (the Path, essentially), and also a slot for a Bundle which can store your view's custom state without making it a `BaseSavedState`. The KeyChanger needs to manage these, and swapping out the view corresponding from one Key to another.
+
+    static class MainKeyChanger
+            extends KeyChanger {
+        private static final String TAG = "MainKeyChanger";
+
+        private MainActivity mainActivity;
+
+        MainKeyChanger(MainActivity mainActivity) {
+            this.mainActivity = mainActivity;
+        }
+
+        @Override
+        public void changeKey(State outgoingState, State incomingState, Direction direction, Map<Object, Context> incomingContexts, TraversalCallback callback) {
+            Log.i(TAG, "Change Key: [" + outgoingState + "] - [" + incomingState + "]");
+            LayoutClassKey layoutClassKey = incomingState.getKey();
+            if(outgoingState != null && mainActivity.root.getChildAt(0) != null) {
+                Log.i(TAG, "Persisting outgoing state for " + mainActivity.root.getChildAt(0));
+                View previousView = mainActivity.root.getChildAt(0);
+                outgoingState.save(previousView);
+                if(previousView instanceof Bundleable) {
+                    Log.i(TAG, "Persisting state to bundle for " + mainActivity.root.getChildAt(0));
+                    outgoingState.setBundle(((Bundleable) previousView).toBundle());
+                }
+            }
+            mainActivity.root.removeAllViews();
+            Context internalContext = incomingContexts.get(layoutClassKey);
+            LayoutInflater layoutInflater = (LayoutInflater) internalContext.getSystemService(LAYOUT_INFLATER_SERVICE);
+            layoutInflater.inflate(layoutClassKey.getLayout(), mainActivity.root, true);
+            Log.i(TAG, "Restoring view state for " + mainActivity.root.getChildAt(0));
+            incomingState.restore(mainActivity.root.getChildAt(0));
+            if(mainActivity.root.getChildAt(0) instanceof Bundleable) {
+                Log.i(TAG, "Restoring state from bundle for " + mainActivity.root.getChildAt(0));
+                ((Bundleable) mainActivity.root.getChildAt(0)).fromBundle(incomingState.getBundle());
+            }
+            callback.onTraversalCompleted();
+        }
+    }
+
+I'm essentially just swapping out custom views in my `Root` which is a normal RelativeLayout, not a MortarScreenSwitcherFrame nor a SimplePathContainer or anything.
+
+The hacky-tacky part is that `onSaveInstanceState()` doesn't save out the Bundle for you, so you have to do it yourself. With package-internal API. I wonder how long it'll remain that way and where I'll need to adjust once it changes from alpha-status. Oh well.
+    
+    package flow;
+    
+    import android.app.Activity;
+    import android.view.View;
+    
+    import com.zhuinden.flow_alpha_project.Bundleable;
+    
+    /**
+     * Created by Zhuinden on 2016.03.02..
+     */
+    public class ForceBundler {
+        public static void saveToBundle(Activity activity, View... activeViews) {
+            InternalLifecycleIntegration internalLifeCycleIntegration = InternalLifecycleIntegration.find(activity);
+            if(internalLifeCycleIntegration != null) {
+                KeyManager keyManager = internalLifeCycleIntegration.keyManager;
+                for(View view : activeViews) {
+                    State state = keyManager.getState(Flow.getKey(view));
+                    if(view instanceof Bundleable) {
+                        state.setBundle(((Bundleable) view).toBundle());
+                    }
+                }
+            }
+        }
+    }
+
+Which you can call in `onSaveInstanceState()`
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        Log.i(TAG, "Calling onSaveInstanceState()");
+        super.onSaveInstanceState(outState);
+        ForceBundler.saveToBundle(this, root.getChildAt(0));
+    }
+
+Voila! It works. You can find the code for this in [my Flow 1.0 Alpha project.](https://github.com/Zhuinden/First-Flow-Alpha-Project/tree/master/app/src/main/java)
