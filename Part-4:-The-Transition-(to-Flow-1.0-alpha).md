@@ -145,4 +145,146 @@ Which you can call in `onSaveInstanceState()`
         ForceBundler.saveToBundle(this, root.getChildAt(0));
     }
 
-Voila! It works. You can find the code for this in [my Flow 1.0 Alpha project.](https://github.com/Zhuinden/First-Flow-Alpha-Project/tree/master/app/src/main/java)
+Voila! Now it works and you can bind your Custom Views in for your Keys. 
+
+    /**
+     * Created by Zhuinden on 2016.03.02..
+     */
+    public class WelcomeKey
+            extends LayoutClassKey //equals, hashcode based on class of key
+            implements Parcelable {
+        public WelcomeKey() {
+        }
+    
+        protected WelcomeKey(Parcel in) {
+        }
+    
+        @Override
+        public int describeContents() {
+            return 0;
+        }
+    
+        @Override
+        public void writeToParcel(Parcel dest, int flags) {
+    
+        }
+    
+        public static final Creator<WelcomeKey> CREATOR = new Creator<WelcomeKey>() {
+            @Override
+            public WelcomeKey createFromParcel(Parcel in) {
+                return new WelcomeKey(in);
+            }
+    
+            @Override
+            public WelcomeKey[] newArray(int size) {
+                return new WelcomeKey[size];
+            }
+        };
+    
+        @Override
+        public int getLayout() {
+            return R.layout.path_welcome;
+        }
+    }
+
+And then the corresponding view:
+
+    public class WelcomeView
+            extends LinearLayout
+            implements Bundleable {
+        private static final String TAG = "WelcomeView";
+    
+        public WelcomeView(Context context) {
+            super(context);
+            init(context);
+        }
+    
+        public WelcomeView(Context context, AttributeSet attrs) {
+            super(context, attrs);
+            init(context);
+        }
+    
+        public WelcomeView(Context context, AttributeSet attrs, int defStyleAttr) {
+            super(context, attrs, defStyleAttr);
+            init(context);
+        }
+    
+        @TargetApi(21)
+        public WelcomeView(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
+            super(context, attrs, defStyleAttr, defStyleRes);
+            init(context);
+        }
+    
+        private void init(Context context) {
+        }
+    
+        State state;
+    
+        @Override
+        protected void onFinishInflate() {
+            super.onFinishInflate();
+            if(!isInEditMode()) {
+                WelcomeKey welcomeKey = Flow.getKey(this);
+                Log.i(TAG, "Obtained key: " + welcomeKey);
+            }
+            findViewById(R.id.welcome_button).setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Flow.get(v).set(new OtherKey());
+                }
+            });
+    
+            findViewById(R.id.welcome_setstate1).setOnClickListener(new OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    state = State.STATE_1;
+                    Log.i(TAG, "Set state " + state.name());
+                }
+            });
+            findViewById(R.id.welcome_setstate2).setOnClickListener(new OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    state = State.STATE_2;
+                    Log.i(TAG, "Set state " + state.name());
+                }
+            });
+            findViewById(R.id.welcome_setstate3).setOnClickListener(new OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    state = State.STATE_3;
+                    Log.i(TAG, "Set state " + state.name());
+                }
+            });
+            if(state == null) {
+                state = State.STATE_1;
+            }
+            Log.i(TAG, "Post-inflation state is " + state);
+        }
+    
+        @Override
+        public Bundle toBundle() {
+            Log.i(TAG, "Saving state " + state.name() + " to bundle");
+            Bundle bundle = new Bundle();
+            bundle.putString("STATE", state.name());
+            return bundle;
+        }
+    
+        @Override
+        public void fromBundle(@Nullable Bundle bundle) {
+            if(bundle != null) {
+                state = State.valueOf(bundle.getString("STATE", State.STATE_1.name()));
+                Log.i(TAG, "Restored state " + state.name() + " from bundle");
+            } else {
+                Log.i(TAG, "Bundle is null on restore");
+            }
+        }
+    
+        enum State {
+            STATE_1,
+            STATE_2,
+            STATE_3;
+        }
+    }
+
+
+You can find the code for this in [my Flow 1.0 Alpha project.](https://github.com/Zhuinden/First-Flow-Alpha-Project/tree/master/app/src/main/java)
