@@ -311,10 +311,10 @@ Alas, it is a price we must all pay. Here you can see the new KeyChanger that do
             LayoutClassKey layoutClassKey = incomingState.getKey();
             final View previousView = mainActivity.root.getChildAt(0);
             if(outgoingState != null && previousView != null) {
-                Log.i(TAG, "Persisting outgoing state for " + mainActivity.root.getChildAt(0));
+                Log.i(TAG, "Persisting outgoing state for " + previousView);
                 outgoingState.save(previousView);
                 if(previousView instanceof Bundleable) {
-                    Log.i(TAG, "Persisting state to bundle for " + mainActivity.root.getChildAt(0));
+                    Log.i(TAG, "Persisting state to bundle for " + previousView);
                     outgoingState.setBundle(((Bundleable) previousView).toBundle());
                 }
             }
