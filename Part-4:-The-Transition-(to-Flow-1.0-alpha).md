@@ -18,7 +18,7 @@ To use the `Flow Services`, you MUST NOT SPECIFY your own `Flow.Dispatcher` (now
 
 ## Have you actually figured all of this out yet?
 
-Nope! The Flow Services are a mystery to me at this time, all I know is that that's where you're supposed to bind your MortarScopes instead of hacking it in using your own ContextWrappers using a `ScreenScoper` and a `MortarScreenSwitcherFrame`.
+Nope! The [Flow Services](https://github.com/square/flow/blob/master/flow-sample-tree/src/main/java/flow/sample/tree/FlowServices.java) are a mystery to me at this time, all I know is that that's where you're supposed to bind your MortarScopes instead of hacking it in using your own ContextWrappers using a `ScreenScoper` and a `MortarScreenSwitcherFrame`.
 
 I'm also not sure about `MultiKeys` yet, as they're only used in Flow Services.
 
