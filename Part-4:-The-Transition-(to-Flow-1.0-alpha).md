@@ -30,6 +30,8 @@ YES
 
 Well, you have to install the new Flow `InternalLifecycleIntegration`.
 
+
+```java
     @Override
     protected void attachBaseContext(Context baseContext) {
         Log.i(TAG, "Attaching base context");
@@ -50,19 +52,24 @@ Well, you have to install the new Flow `InternalLifecycleIntegration`.
                 .install(); //
         super.attachBaseContext(baseContext);
     }
+```
 
 And you have to override the `onBackPressed()` so that Flow manages the backstack
 
+```java
     @Override
     public void onBackPressed() {
         if(!Flow.get(this).goBack()) {
             super.onBackPressed();
         }
     }
+```
 
 Importantly, you have to specify a `KeyDispatcher`
 
-        .dispatcher(KeyDispatcher.configure(this, new MainKeyChanger(this)).build()) //
+```java      
+    .dispatcher(KeyDispatcher.configure(this, new MainKeyChanger(this)).build()) //
+```
 
 Which is NOT your own `Flow.Dispatcher`, but one provided by Flow itself.
 
@@ -70,6 +77,7 @@ You also have to specify a `KeyChanger`, which is essentially what manages the t
 
 Anyways, the `KeyChanger` is what is provided with the `State` objects that store what was in `History` previously. It has the key for saving the view state (Flow-Path-style), the Key itself (the Path, essentially), and also a slot for a Bundle which can store your view's custom state without making it a `BaseSavedState`. The KeyChanger needs to manage these, and swapping out the view corresponding from one Key to another.
 
+```java
     static class MainKeyChanger
             extends KeyChanger {
         private static final String TAG = "MainKeyChanger";
@@ -106,11 +114,13 @@ Anyways, the `KeyChanger` is what is provided with the `State` objects that stor
             callback.onTraversalCompleted();
         }
     }
+```
 
 I'm essentially just swapping out custom views in my `Root` which is a normal RelativeLayout, not a MortarScreenSwitcherFrame nor a SimplePathContainer or anything.
 
 The hacky-tacky part is that `onSaveInstanceState()` doesn't save out the Bundle for you, so you have to do it yourself. With package-internal API. I wonder how long it'll remain that way and where I'll need to adjust once it changes from alpha-status. Oh well.
     
+```java
     package flow;
     
     import android.app.Activity;
@@ -135,18 +145,22 @@ The hacky-tacky part is that `onSaveInstanceState()` doesn't save out the Bundle
             }
         }
     }
+```
 
 Which you can call in `onSaveInstanceState()`
 
+```java
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         Log.i(TAG, "Calling onSaveInstanceState()");
         super.onSaveInstanceState(outState);
         ForceBundler.saveToBundle(this, root.getChildAt(0));
     }
+```
 
 Voila! Now it works and you can bind your Custom Views in for your Keys. 
 
+```java
     /**
      * Created by Zhuinden on 2016.03.02..
      */
@@ -186,9 +200,11 @@ Voila! Now it works and you can bind your Custom Views in for your Keys.
             return R.layout.path_welcome;
         }
     }
+```
 
 And then the corresponding view:
 
+```java
     public class WelcomeView
             extends LinearLayout
             implements Bundleable {
@@ -285,6 +301,7 @@ And then the corresponding view:
             STATE_3;
         }
     }
+```
 
 
 You can find the code for this in [my Flow 1.0 Alpha project.](https://github.com/Zhuinden/First-Flow-Alpha-Project/tree/master/app/src/main/java)
@@ -295,6 +312,7 @@ Yep, I added Segue animation from the SimplePathContainer. Now my `KeyChanger` i
 
 Alas, it is a price we must all pay. Here you can see the new KeyChanger that does Segue animation as well.
 
+```java
     static class MainKeyChanger
             extends KeyChanger {
         private static final String TAG = "MainKeyChanger";
@@ -369,5 +387,6 @@ Alas, it is a price we must all pay. Here you can see the new KeyChanger that do
             return set;
         }
     }
+```
 
 Yes, I know. It was never pretty.
