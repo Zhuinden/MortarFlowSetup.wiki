@@ -79,7 +79,7 @@ You also have to specify a `KeyChanger`, which is essentially what manages the t
 
 Anyways, the `KeyChanger` is what is given the `State` objects that store what was in `History` previously. It has the hooks for saving the view state (Flow-Path-style), the Key itself (the Path, essentially), and also a slot for a Bundle which can store your view's custom state without making it a `BaseSavedState`. The `KeyChanger` implementation needs to manage these states, and also swapping out the view corresponding from one Key to another. 
 
-(Sidenote: the implementation I came up with [eerily resembles the previous implementation of the SimplePathContainer](https://github.com/square/mortar/blob/master/mortar-sample/src/main/java/com/example/mortar/screen/SimplePathContainer.java#L49-L75). Especially if you check out the new key changer that also does animations.)
+(Sidenote: the implementation I came up with [eerily resembles the previous implementation of the SimplePathContainer](https://github.com/square/mortar/blob/master/mortar-sample/src/main/java/com/example/mortar/screen/SimplePathContainer.java#L49-L75). Especially if you compare it to the new key changer that also does animations, it's at the bottom of the article.)
 
 ```java
     static class MainKeyChanger
