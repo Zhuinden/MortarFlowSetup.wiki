@@ -1,3 +1,5 @@
+[Reddit link here](https://www.reddit.com/r/androiddev/comments/48mz58/abandoning_the_activity_stack_with_flow_10alpha/)
+
 # There's no Path anymore, and no FlowDelegate, and no PathContainer. What on earth is left?
 
 Well, there's `Flow`, and knows more things than ever, including the viewstate persistence management that the `SimplePathContainer` used to do, and it can still set up ~~states~~ I mean keys for your application to determine your current ~~state~~ key (the hell is up with the naming... whatever).
