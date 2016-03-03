@@ -20,7 +20,7 @@ To use the `Flow Services`, you shouldn't specify your own `Flow.Dispatcher` (no
 
 Nope! The [Flow Services](https://github.com/square/flow/blob/master/flow-sample-tree/src/main/java/flow/sample/tree/FlowServices.java) are a mystery to me at this time, all I know is that that's where you're supposed to bind your MortarScopes instead of hacking it in using your own ContextWrappers using a `ScreenScoper` and a `MortarScreenSwitcherFrame`.
 
-I'm also not sure about `MultiKeys` yet, as they're only really used in Flow Services, and [you get additional `incomingContexts` for all keys that you determined in your `MultiKey`](https://github.com/square/flow/blob/master/flow/src/main/java/flow/KeyDispatcher.java#L77-L87). 
+I'm also not sure about `MultiKeys` yet, as they're only really used in Flow Services, and [you get additional `incomingContexts` for all keys that you determined in your `MultiKey`](https://github.com/square/flow/blob/master/flow/src/main/java/flow/KeyDispatcher.java#L77-L87). Essentially it makes a `KeyDispatcher` create multiple contexts for you, with which you can create multiple views and manage them to your liking. Anyways, that's out of scope for this article.
 
 ## ....sooo what do you have then?
 
