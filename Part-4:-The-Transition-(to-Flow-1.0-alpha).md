@@ -6,7 +6,7 @@ The Flow's ~~History.Entry~~ State also now has an additional slot for a `Bundle
 
 And now the `Path` has merged into `TreeKey` (which tries to use the `elements()` to be part of an interface, which is interesting because `elements()` never actually worked; and there's also `MultiKey` if that's what you need which seems to provide shared services bound to a given key).
 
-And there's also Flow Services which allow you to bind a given service to a given key using a ServiceFactory, which can bind the ability to provide anything you want from Flow's Managed Services, which are reference counter or so.
+And there's also Flow Services which allow you to bind a given service to a given key using a ServiceFactory, which can bind the ability to provide anything you want from Flow's Managed Services, which are reference counted or so.
 
 ```java
      editor = Flow.getService(FlowServices.CONTACT_EDITOR, context);
