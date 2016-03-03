@@ -391,4 +391,4 @@ Alas, it is a price we must all pay. Here you can see the new KeyChanger that do
     }
 ```
 
-Yes, I know. It was never pretty.
+Yes, I know. [It was never pretty.](https://github.com/square/mortar/blob/master/mortar-sample/src/main/java/com/example/mortar/screen/SimplePathContainer.java#L77-L97)
