@@ -8,7 +8,9 @@ And now the `Path` has merged into `TreeKey` (which tries to use the `elements()
 
 And there's also Flow Services which allow you to bind a given service to a given key using a ServiceFactory, which can bind the ability to provide anything you want from Flow's Managed Services, which are reference counter or so.
 
+```java
      editor = Flow.getService(FlowServices.CONTACT_EDITOR, context);
+```
 
 To use the `Flow Services`, you MUST NOT SPECIFY your own `Flow.Dispatcher` (now called `Dispatcher`, just like that), instead you must have a `KeyDispatcher` configured for you.
 
