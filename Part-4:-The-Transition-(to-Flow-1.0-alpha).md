@@ -14,7 +14,7 @@ And there's also Flow Services which allow you to bind a given service to a give
      editor = Flow.getService(FlowServices.CONTACT_EDITOR, context);
 ```
 
-To use the `Flow Services`, you MUST NOT SPECIFY your own `Flow.Dispatcher` (now called `Dispatcher`, just like that), instead you must have a `KeyDispatcher` configured for you.
+To use the `Flow Services`, you shouldn't specify your own `Flow.Dispatcher` (now called `Dispatcher`, just like that), instead you must have a `KeyDispatcher` configured for you, which manages the creation of `FlowContextWrapper`s using `traversal.createContext()` and you don't have to do that yourself).
 
 ## Have you actually figured all of this out yet?
 
