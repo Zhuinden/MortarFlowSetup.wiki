@@ -4,7 +4,7 @@
 
 Well, there's `Flow`, and knows more things than ever, including the viewstate persistence management that the `SimplePathContainer` used to do, and it can still set up ~~states~~ I mean keys for your application to determine your current ~~state~~ key (the hell is up with the naming... whatever).
 
-The Flow's ~~History.Entry~~ State also now has an additional slot for a `Bundle`, which used to be a problem as you HAD to put your Presenter's Bundle into the Path itself and save it out along the Path as a Parcelable. Now it has its own slot in the Flow History stack! That's nifty. If you can get your Bundle in there, anyways.
+The Flow's ~~History.Entry~~ `State` also now has an additional slot for a `Bundle`, which used to be a problem as you HAD to put your Presenter's Bundle into the Path itself and save it out along the Path as a Parcelable. Now it has its own slot in the Flow History stack! That's nifty. If you can get your Bundle in there, anyways.
 
 And now the `Path` has merged into `TreeKey` (which tries to use the `elements()` to be part of an interface, which is interesting because `elements()` never actually worked; and there's also `MultiKey` if that's what you need which seems to provide shared services bound to a given key).
 
