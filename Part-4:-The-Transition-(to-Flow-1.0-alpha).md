@@ -144,6 +144,7 @@ The hacky-tacky part is that `onSaveInstanceState()` doesn't save out the Bundle
                 KeyManager keyManager = internalLifeCycleIntegration.keyManager;
                 for(View view : activeViews) {
                     State state = keyManager.getState(Flow.getKey(view));
+                    state.save(view);
                     if(view instanceof Bundleable) {
                         state.setBundle(((Bundleable) view).toBundle());
                     }
