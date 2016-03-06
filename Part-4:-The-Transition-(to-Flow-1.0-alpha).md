@@ -400,6 +400,6 @@ Alas, it is a price we must all pay. Here you can see the new KeyChanger that do
 
 Yes, I know. [It was never pretty.](https://github.com/square/mortar/blob/master/mortar-sample/src/main/java/com/example/mortar/screen/SimplePathContainer.java#L77-L97)
 
-# Warning. There's an issue on Github you should be wary of in Flow 1.0-alpha.
+### Warning. There's an issue on Github you should be wary of in Flow 1.0-alpha.
 
-https://github.com/square/flow/issues/175
+https://github.com/square/flow/issues/175#issuecomment-192889844
