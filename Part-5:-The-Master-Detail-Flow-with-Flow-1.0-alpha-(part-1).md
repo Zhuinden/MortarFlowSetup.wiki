@@ -26,7 +26,7 @@ Nope! The current state has *one* limitation, and that's that you can't *directl
 
 But if you only start fullscreen or master, and you start details only from masters, then it works fine.
 
-(...and when you're navigating to a stray master with no master, then it doesn't go back twice. I couldn't figure that out yet either, hence the *part 1* in the title.)
+(...and when you're navigating to a stray master with no details, then it doesn't automatically go back twice. I couldn't figure that out yet either, hence the *part 1* in the title.)
 
 # Okay, I guess I'm listening. What's the magic?
 
