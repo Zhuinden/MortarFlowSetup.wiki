@@ -1,8 +1,8 @@
 # I see you're up to yet another article, and nesting parts now! Does that mean you've figured out nesting flows?
 
-...no.
+...no. But there's a [new experiment up](https://github.com/Zhuinden/Flow-Alpha-Master-Detail), though.
 
-## Then is what you've achieved really all that revolutionary?
+## ...then is what you've achieved really all that revolutionary?
 
 Who knows! Someone called Jim Baca [had already attempted making a master-detail flow](https://www.reddit.com/r/androiddev/comments/48ft68/master_detail_with_squares_flow/) using Flow 1.0-alpha, but he [eventually ran into the strangest issues in his experiment](https://www.reddit.com/r/androiddev/comments/49clgn/go_with_the_flow_handling_configuration_changes/), and honestly, the "solution" he provided didn't really get upvotes on Reddit either - for a reason, really. What on earth is this?
 
