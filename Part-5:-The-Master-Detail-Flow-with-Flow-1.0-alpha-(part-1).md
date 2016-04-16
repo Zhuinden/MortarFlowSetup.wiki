@@ -41,7 +41,7 @@ Funky times await!
 
 ## I don't like where this is going. This is going to be ugly and complicated, isn't it.
 
-Yup! Here's the main `dispatcher` logic, also can be seen in [source](https://github.com/Zhuinden/Flow-Alpha-Master-Detail/blob/master/app/src/main/java/com/zhuinden/flow_alpha_master_detail/MainActivity.java#L96-L194).
+Yup! Here's the main `dispatcher` logic, also can be seen in [source](https://github.com/Zhuinden/Flow-Alpha-Master-Detail/blob/master/app/src/main/java/com/zhuinden/flow_alpha_master_detail/MainActivity.java#L97-L195).
 
 ``` java
     @Override
@@ -285,3 +285,5 @@ And if you want a full-screen one, you can always just make that instead.
 ## ....soooo can I go back to fragments now?
 
 No. We'll either figure out how to modify the backstack during an active traversal, or we'll start looking into Conductor.
+
+The current source is available [here](https://github.com/Zhuinden/Flow-Alpha-Master-Detail).
