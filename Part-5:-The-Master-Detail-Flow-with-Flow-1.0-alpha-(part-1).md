@@ -32,9 +32,12 @@ Well, as you most likely know, what you get from Flow is a **list** of *keys* (p
 
 So what you have to do is set up your views according to the current active state. 
 
-If it's fullscreen, set up fullscreen; 
-if it's master-detail, 
+ If it's fullscreen, set up fullscreen; 
+
+ if it's master-detail, 
+
     then if portrait, set up single pane, 
+
      and if landscape, set up dual-pane master-detail. 
 
 Funky times await!
@@ -180,17 +183,25 @@ Which is using the following two methods:
 Exactly what I said previously, really. As usual, a `Flow.Dispatcher` does the following things:
 
 1.) persist the state of the previous view, then remove it.
+
 2.) create the context for the new key, from which the new view is made.
+
 3.) restore view state to new view if exists
+
 4.) add new view to container
 
 In this particular case, due to how the container itself can change depending on whether you're full-screen or master/detail, it slightly changes up a bit:
 
 1.) persist the state of the previous view if it's a candidate for removal, then remove it.
+
 2.) create the context for the new key, from which the new view is made.
+
 3.) restore view state to new view if exists
+
 4.) if the current container does not suit the type of key, then remove current container, and add the new container.
+
 5.) using the new container, add the new view.
+
 6.) if the new view is a detail and you're going backwards, then if you have a dual-pane, then you have to add the corresponding master as well to the left pane.
 
 ## ...is there anything else needed to make this work? I mean, it's ugly as it is. And you're not even animating yet!
