@@ -26,19 +26,18 @@ Nope! The current state has *one* limitation, and that's that you can't *directl
 
 But if you only start fullscreen or master, and you start details only from masters, then it works fine.
 
+(...and when you're navigating to a stray master with no master, then it doesn't go back twice. I couldn't figure that out yet either, hence the *part 1* in the title.)
+
 # Okay, I guess I'm listening. What's the magic?
 
 Well, as you most likely know, what you get from Flow is a **list** of *keys* (pojos) that show you your current "context chain". It's like a flattened array of activities and fragments, right? 
 
 So what you have to do is set up your views according to the current active state. 
 
- If it's fullscreen, set up fullscreen; 
-
- if it's master-detail, 
-
-    then if portrait, set up single pane, 
-
-     and if landscape, set up dual-pane master-detail. 
+    If it's fullscreen, set up fullscreen; 
+    if it's master-detail, 
+       then if portrait, set up single pane, 
+       and if landscape, set up dual-pane master-detail. 
 
 Funky times await!
 
