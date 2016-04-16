@@ -177,7 +177,7 @@ Which is using the following two methods:
     }
 ```
 
-## Oh god. So what is that thing?
+## Oh god. What is that thing?
 
 Exactly what I said previously, really. As usual, a `Flow.Dispatcher` does the following things:
 
