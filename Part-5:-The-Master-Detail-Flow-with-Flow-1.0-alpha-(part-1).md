@@ -190,6 +190,8 @@ Exactly what I said previously, really. As usual, a `Flow.Dispatcher` does the f
 
 4.) add new view to container
 
+### What's different here? This is clearly more complicated.
+
 In this particular case, due to how the container itself can change depending on whether you're full-screen or master/detail, it slightly changes up a bit:
 
 1.) persist the state of the previous view if it's a candidate for removal, then remove it.
