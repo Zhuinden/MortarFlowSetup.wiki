@@ -282,6 +282,29 @@ And if you want a full-screen one, you can always just make that instead.
     }
 ```
 
+### So you say your state preservation works fine (it does!), but what about the `Bundle` parameters you mentioned before?
+
+Oh, right, it's there, [using the `ForceBundler` just like last time](https://github.com/Zhuinden/Flow-Alpha-Master-Detail/blob/master/app/src/main/java/com/zhuinden/flow_alpha_master_detail/MainActivity.java#L197-212).
+
+``` java
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if(root != null) {
+            View currentView = root.getChildAt(0);
+            if(currentView instanceof MasterDetailContainer) {
+                MasterDetailContainer masterDetailContainer = (MasterDetailContainer) currentView;
+                ForceBundler.saveToBundle(this, masterDetailContainer.getMasterContainer(), masterDetailContainer.getDetailContainer());
+            } else if(currentView instanceof SinglePaneContainer) {
+                SinglePaneContainer singlePaneContainer = (SinglePaneContainer)currentView;
+                ForceBundler.saveToBundle(this, singlePaneContainer.getChildAt(0));
+            } else {
+                ForceBundler.saveToBundle(this, currentView);
+            }
+        }
+    }
+```
+
 ## ....soooo can I go back to fragments now?
 
 No. We'll either figure out how to modify the backstack during an active traversal, or we'll start looking into Conductor.
