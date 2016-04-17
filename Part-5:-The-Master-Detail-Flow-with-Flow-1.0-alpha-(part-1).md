@@ -1,3 +1,5 @@
+[Reddit link here](https://www.reddit.com/r/androiddev/comments/4f1trg/abandoning_the_activity_stack_with_flow_10_alpha/)
+
 # I see you're up to yet another article, and nesting parts now! Does that mean you've figured out nesting flows?
 
 ...no. But there's a [new experiment up](https://github.com/Zhuinden/Flow-Alpha-Master-Detail), though.
