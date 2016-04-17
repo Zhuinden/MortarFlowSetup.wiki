@@ -50,7 +50,7 @@ Yup! Here's the main `dispatcher` logic, also can be seen in [source](https://gi
     public void dispatch(Traversal traversal, TraversalCallback callback) {
         History destination = traversal.destination;
         History origin = traversal.origin;
-        if(origin != null && origin.top() != null && origin.top() == destination.top()) { //short circuit on same key
+        if(origin != null && origin.top() != null && origin.top().equals(destination.top())) { //short circuit on same key
             callback.onTraversalCompleted();
             return;
         }
